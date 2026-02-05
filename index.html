@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashionocracy Mock API - Test Interface</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        .endpoint {
+            background: white;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+        }
+        .method {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        .url {
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .response {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #1e293b;
+            color: #10b981;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            display: none;
+        }
+        .response.show {
+            display: block;
+        }
+        .test-orders {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .order-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .order-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        .order-id {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        .status {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        .shipping { background: #fef3c7; color: #92400e; }
+        .delivered { background: #d1fae5; color: #065f46; }
+        .processing { background: #dbeafe; color: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 Fashionocracy Mock API</h1>
+        <p class="subtitle">Ninja Van Order Tracking for Zendesk AI Agent Demo</p>
+
+        <div class="section">
+            <h2>🚀 API Endpoints</h2>
+            
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <span class="url">/api/order-lookup?order_id={id}</span>
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">Lookup order by Fashionocracy order ID or Ninja Van tracking ID</p>
+                <button onclick="testEndpoint('/api/order-lookup?order_id=FASH-2025-00142', 'response1')">Test with FASH-2025-00142</button>
+                <div id="response1" class="response"></div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <span class="url">/api/order-tracking?tracking_id={id}</span>
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">Get detailed Ninja Van tracking history with all events</p>
+                <button onclick="testEndpoint('/api/order-tracking?tracking_id=NVSGSH000142587', 'response2')">Test Tracking</button>
+                <div id="response2" class="response"></div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <span class="url">/api/orders-by-email?email={email}</span>
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">List all orders for a customer email</p>
+                <button onclick="testEndpoint('/api/orders-by-email?email=sarah.chen@email.com', 'response3')">Test with sarah.chen@email.com</button>
+                <div id="response3" class="response"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🧪 Test Orders</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Click any order to test the lookup API:</p>
+            
+            <div class="test-orders">
+                <div class="order-card" onclick="testEndpoint('/api/order-lookup?order_id=FASH-2025-00142', 'responseTest1')">
+                    <div class="order-id">FASH-2025-00142</div>
+                    <div class="status">Sarah Chen</div>
+                    <div class="status-badge shipping">Out for Delivery</div>
+                    <div id="responseTest1" class="response"></div>
+                </div>
+
+                <div class="order-card" onclick="testEndpoint('/api/order-lookup?order_id=FASH-2025-00175', 'responseTest2')">
+                    <div class="order-id">FASH-2025-00175</div>
+                    <div class="status">Aisha Rahman</div>
+                    <div class="status-badge shipping">At Sorting Hub</div>
+                    <div id="responseTest2" class="response"></div>
+                </div>
+
+                <div class="order-card" onclick="testEndpoint('/api/order-lookup?order_id=FASH-2025-00201', 'responseTest3')">
+                    <div class="order-id">FASH-2025-00201</div>
+                    <div class="status">Miguel Santos</div>
+                    <div class="status-badge processing">Pending Pickup</div>
+                    <div id="responseTest3" class="response"></div>
+                </div>
+
+                <div class="order-card" onclick="testEndpoint('/api/order-lookup?order_id=FASH-2025-00098', 'responseTest4')">
+                    <div class="order-id">FASH-2025-00098</div>
+                    <div class="status">Sarah Chen</div>
+                    <div class="status-badge delivered">Delivered</div>
+                    <div id="responseTest4" class="response"></div>
+                </div>
+
+                <div class="order-card" onclick="testEndpoint('/api/order-lookup?order_id=FASH-2025-00210', 'responseTest5')">
+                    <div class="order-id">FASH-2025-00210</div>
+                    <div class="status">Jenny Lim</div>
+                    <div class="status-badge shipping">En Route</div>
+                    <div id="responseTest5" class="response"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔑 Authentication</h2>
+            <p><strong>Header:</strong> <code>x-api-key</code></p>
+            <p><strong>Value:</strong> <code>fash-demo-2025-nv-key</code></p>
+        </div>
+
+        <div class="section">
+            <h2>📚 Documentation</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 0.5rem;">📖 <a href="https://github.com/CodeWithHouse/fashionocracy-mock-api" target="_blank" style="color: #667eea;">GitHub Repository</a></li>
+                <li style="margin-bottom: 0.5rem;">📘 README.md - Complete API reference</li>
+                <li style="margin-bottom: 0.5rem;">📗 ZENDESK_INTEGRATION_GUIDE.md - Zendesk AI Agent setup</li>
+                <li style="margin-bottom: 0.5rem;">📕 QUICK_START.md - 15-minute setup guide</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        async function testEndpoint(path, responseId) {
+            const responseEl = document.getElementById(responseId);
+            responseEl.textContent = 'Loading...';
+            responseEl.classList.add('show');
+
+            try {
+                const response = await fetch(path, {
+                    headers: {
+                        'x-api-key': 'fash-demo-2025-nv-key'
+                    }
+                });
+
+                const data = await response.json();
+                responseEl.textContent = JSON.stringify(data, null, 2);
+                
+                if (!response.ok) {
+                    responseEl.style.color = '#ef4444';
+                } else {
+                    responseEl.style.color = '#10b981';
+                }
+            } catch (error) {
+                responseEl.textContent = `Error: ${error.message}`;
+                responseEl.style.color = '#ef4444';
+            }
+        }
+    </script>
+</body>
+</html>
