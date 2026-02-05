@@ -1,0 +1,25 @@
+{
+  "name": "fashionocracy-mock-api",
+  "version": "1.0.0",
+  "description": "Mock Ninja Van API for Fashionocracy × Zendesk AI Agent Demo",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step needed for Netlify Functions'",
+    "deploy": "netlify deploy --prod"
+  },
+  "keywords": [
+    "fashionocracy",
+    "ninja-van",
+    "zendesk",
+    "mock-api",
+    "netlify-functions"
+  ],
+  "author": "Fashionocracy",
+  "license": "MIT",
+  "devDependencies": {
+    "@netlify/functions": "^2.8.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.3"
+  }
+}
